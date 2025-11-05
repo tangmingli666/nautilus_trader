@@ -2112,6 +2112,26 @@ class TestTimeBarAggregator:
         # Assert
         assert aggregator.next_close_ns == expected
 
+    def test_instantiate_with_utf8_symbol(self):
+        # Arrange
+        clock = TestClock()
+        handler = []
+        instrument_id = InstrumentId(symbol="测试币/USDT", venue="BINANCE")
+        bar_spec = BarSpecification(1, BarAggregation.MINUTE, PriceType.MID)
+        bar_type = BarType(instrument_id, bar_spec)
+
+        # Act - should not raise any error
+        aggregator = TimeBarAggregator(
+            AUDUSD_SIM,
+            bar_type,
+            handler.append,
+            clock,
+        )
+
+        # Assert
+        assert aggregator is not None
+        assert aggregator.bar_type == bar_type
+
     def test_update_timer_with_test_clock_sends_single_bar_to_handler(self):
         # Arrange
         clock = TestClock()
